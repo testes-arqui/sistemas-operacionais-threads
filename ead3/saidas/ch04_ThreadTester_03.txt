@@ -1,0 +1,9 @@
+Starting threads
+Threads started, main ends
+
+thread1 going to sleep for 3197 milliseconds
+thread3 going to sleep for 4095 milliseconds
+thread2 going to sleep for 4361 milliseconds
+thread1 done sleeping
+thread3 done sleeping
+thread2 done sleeping
