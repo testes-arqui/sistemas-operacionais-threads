@@ -1,4 +1,4 @@
-# Sistemas Operacionais: threads, concorrência e Deitel Messenger
+# Sistemas Operacionais: threads, concorrência, Deitel Messenger e memória virtual
 
 IFSP Hortolândia, ADS, Sistemas Operacionais, prof. Carlos Eduardo Pagani.
 Aluno: Arquimedes Monteiro de Sousa.
@@ -18,7 +18,8 @@ trabalho_messenger/    Trabalho prático - estudo de caso 2 e buffer seguro
   ch05/                classes do ch05 + BufferSeguro + TesteBufferSeguro
   saidas/              20 execuções do SharedBufferTest e 20 do TesteBufferSeguro
   DeitelMessenger/     projeto do Deitel Messenger (src e bin)
-relatorios/            relatórios .docx das duas atividades
+relatorios/            relatórios .docx da EaD3 e do trabalho do Messenger
+ead4/                  EaD4 - SOsim, gerência de memória virtual (PDF + prints)
 prints/                prints das execuções
 ```
 
@@ -48,6 +49,10 @@ java -cp bin com.deitel.messenger.sockets.server.DeitelMessengerServerTest
 java -cp bin com.deitel.messenger.sockets.client.DeitelMessenger
 ```
 
+## EaD4: SOsim, memória virtual
+
+Laboratório do capítulo 10 do Machado/Maia no simulador SOsim 2.0, feito em trio (Arquimedes Monteiro de Sousa, José Kaleb Joaquim Teixeira da Silva e Vinicius Marques da Silva). O relatório está em `ead4/EaD4_SOsim_Memoria_Virtual.pdf` e os prints em `ead4/prints/`. Cobre paginação antecipada e sob demanda, espaço de endereçamento, limite de frames com FIFO e buffer de páginas, e swapping.
+
 ## Resultado principal
 
 Em 20 execuções, o `SharedBufferTest` (sem sincronização) deu total 10 só uma vez e leu -1 em 12. O `TesteBufferSeguro`, que usa o `BufferSeguro` (buffer circular de 3 posições com `synchronized`, `wait` e `notifyAll`), deu 10 nas 20.
@@ -56,4 +61,5 @@ Em 20 execuções, o `SharedBufferTest` (sem sincronização) deu total 10 só u
 
 - DEITEL, H. M.; DEITEL, P. J.; CHOFFNES, D. R. Sistemas Operacionais. 3. ed. Pearson, 2005.
 - DEITEL, P. J.; DEITEL, H. M. Java: como programar. 10. ed. Pearson, 2017.
+- MACHADO, F. B.; MAIA, L. P. Arquitetura de Sistemas Operacionais. 4. ed. LTC, 2007.
 - MAZIERO, C. A. Sistemas Operacionais: Conceitos e Mecanismos. DINF/UFPR, 2019.
