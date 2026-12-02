@@ -1,0 +1,61 @@
+arqui@Arquimedes:~/pratica_linux$ uptime
+ 10:40:28 up 1 min,  1 user,  load average: 0.28, 0.15, 0.06
+arqui@Arquimedes:~/pratica_linux$ ps -ef | awk '$1=="root"' > root-processos-2
+arqui@Arquimedes:~/pratica_linux$ ps -ef | awk -v u=$(id -un) '$1==u' > meus-processos-2
+arqui@Arquimedes:~/pratica_linux$ wc -l root-processos-1 root-processos-2 meus-processos-1 meus-processos-2
+   59 root-processos-1
+   59 root-processos-2
+    8 meus-processos-1
+    8 meus-processos-2
+  134 total
+arqui@Arquimedes:~/pratica_linux$ diff <(awk '{print $8}' root-processos-1 | sort) <(awk '{print $8}' root-processos-2 | sort)
+arqui@Arquimedes:~/pratica_linux$ diff <(awk '{print $2, $5, $8}' root-processos-1) <(awk '{print $2, $5, $8}' root-processos-2) | head -30
+1,55c1,55
+< 1 10:39 /sbin/init
+< 2 10:39 /init
+< 6 10:39 plan9
+< 46 10:39 /usr/lib/systemd/systemd-journald
+< 88 10:39 /usr/lib/systemd/systemd-udevd
+< 105 10:39 (udev-worker)
+< 106 10:39 (udev-worker)
+< 107 10:39 (udev-worker)
+< 108 10:39 (udev-worker)
+< 109 10:39 (udev-worker)
+< 110 10:39 (udev-worker)
+< 111 10:39 (udev-worker)
+< 112 10:39 (udev-worker)
+< 113 10:39 (udev-worker)
+< 114 10:39 (udev-worker)
+< 115 10:39 (udev-worker)
+< 116 10:39 (udev-worker)
+< 117 10:39 (udev-worker)
+< 118 10:39 (udev-worker)
+< 119 10:39 (udev-worker)
+< 120 10:39 (udev-worker)
+< 121 10:39 (udev-worker)
+< 122 10:39 (udev-worker)
+< 123 10:39 (udev-worker)
+< 124 10:39 (udev-worker)
+< 125 10:39 (udev-worker)
+< 126 10:39 (udev-worker)
+< 127 10:39 (udev-worker)
+< 128 10:39 (udev-worker)
+arqui@Arquimedes:~/pratica_linux$ diff meus-processos-1 meus-processos-2
+1,8c1,8
+< arqui        548     543  1 10:40 pts/0    00:00:00 bash -c bash /mnt/c/Users/arqui/Downloads/pacote_SO_claude_code/trabalho_linux/a1_parte1.sh 2>&1 | tee /mnt/c/Users/arqui/Downloads/pacote_SO_claude_code/trabalho_linux/saidas/a1_parte1.txt
+< arqui        598       1 29 10:40 ?        00:00:00 /usr/lib/systemd/systemd --user
+< arqui        600     598  0 10:40 ?        00:00:00 (sd-pam)
+< arqui        628     550 17 10:40 pts/1    00:00:00 -bash
+< arqui        654     548  0 10:40 pts/0    00:00:00 bash /mnt/c/Users/arqui/Downloads/pacote_SO_claude_code/trabalho_linux/a1_parte1.sh
+< arqui        655     548  0 10:40 pts/0    00:00:00 tee /mnt/c/Users/arqui/Downloads/pacote_SO_claude_code/trabalho_linux/saidas/a1_parte1.txt
+< arqui        697     654  0 10:40 pts/0    00:00:00 ps -ef
+< arqui        698     654  0 10:40 pts/0    00:00:00 awk -v u=arqui $1==u
+---
+> arqui        560     559  0 10:40 pts/0    00:00:00 bash -c bash /mnt/c/Users/arqui/Downloads/pacote_SO_claude_code/trabalho_linux/a1_parte2.sh 2>&1 | tee /mnt/c/Users/arqui/Downloads/pacote_SO_claude_code/trabalho_linux/saidas/a1_parte2.txt
+> arqui        592       1 27 10:40 ?        00:00:00 /usr/lib/systemd/systemd --user
+> arqui        594     592  0 10:40 ?        00:00:00 (sd-pam)
+> arqui        619     561 13 10:40 pts/1    00:00:00 -bash
+> arqui        648     560  0 10:40 pts/0    00:00:00 bash /mnt/c/Users/arqui/Downloads/pacote_SO_claude_code/trabalho_linux/a1_parte2.sh
+> arqui        649     560  0 10:40 pts/0    00:00:00 tee /mnt/c/Users/arqui/Downloads/pacote_SO_claude_code/trabalho_linux/saidas/a1_parte2.txt
+> arqui        669     648  0 10:40 pts/0    00:00:00 ps -ef
+> arqui        670     648  0 10:40 pts/0    00:00:00 awk -v u=arqui $1==u

@@ -1,9 +1,9 @@
-# Sistemas Operacionais: threads, concorrência, Deitel Messenger e memória virtual
+# Sistemas Operacionais: atividades práticas
 
 IFSP Hortolândia, ADS, Sistemas Operacionais, prof. Carlos Eduardo Pagani.
 Aluno: Arquimedes Monteiro de Sousa.
 
-Atividades práticas em Java usando os códigos do livro de SO do Deitel (estudos de caso Java Multithreading) e do capítulo 23 do Java Como Programar.
+Atividades práticas da disciplina: threads e concorrência em Java (Deitel), Deitel Messenger, SOsim (memória virtual), JvOS, sockets/eBPF e comandos Linux.
 
 ## Estrutura
 
@@ -20,6 +20,9 @@ trabalho_messenger/    Trabalho prático - estudo de caso 2 e buffer seguro
   DeitelMessenger/     projeto do Deitel Messenger (src e bin)
 relatorios/            relatórios .docx da EaD3 e do trabalho do Messenger
 ead4/                  EaD4 - SOsim, gerência de memória virtual (PDF + prints)
+jvos/                  Trabalho prático - estudo de caso JvOS (src, saidas, prints, relatório)
+dispositivos_sockets/  Atividade - Dispositivos de Rede, Sockets e eBPF (src, prints, relatório)
+comandos_linux/        Atividade prática 5 - Comandos Linux (scripts, saidas, prints, relatório)
 prints/                prints das execuções
 ```
 
@@ -52,6 +55,32 @@ java -cp bin com.deitel.messenger.sockets.client.DeitelMessenger
 ## EaD4: SOsim, memória virtual
 
 Laboratório do capítulo 10 do Machado/Maia no simulador SOsim 2.0, feito em trio (Arquimedes Monteiro de Sousa, José Kaleb Joaquim Teixeira da Silva e Vinicius Marques da Silva). O relatório está em `ead4/EaD4_SOsim_Memoria_Virtual.pdf` e os prints em `ead4/prints/`. Cobre paginação antecipada e sob demanda, espaço de endereçamento, limite de frames com FIFO e buffer de páginas, e swapping.
+
+## JvOS
+
+```
+cd jvos
+javac -encoding cp1252 -d bin $(find src -name "*.java")
+java -cp bin jvos.Main
+```
+
+Comandos do shell: `help`, `fs-test`, `sync-test`, `exit`.
+
+## Dispositivos de Rede e Sockets
+
+Servidor e cliente em terminais separados (UDP na porta 19876, TCP na 16000, WebServer na 15000 e WebServerMultiThread na 15001):
+
+```
+cd dispositivos_sockets
+javac -d bin src/*.java
+java -cp bin UDPServer      java -cp bin UDPClient
+java -cp bin TCPServer      java -cp bin TCPClient
+java -cp bin WebServer      (navegador: http://127.0.0.1:15000/teste.html)
+```
+
+## Comandos Linux
+
+Feito no Ubuntu 26.04 do WSL 2. Os scripts de cada atividade estão em `comandos_linux/scripts` e as saídas em `comandos_linux/saidas`.
 
 ## Resultado principal
 

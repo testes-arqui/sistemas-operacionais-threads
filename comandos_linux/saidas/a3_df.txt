@@ -1,0 +1,47 @@
+arqui@Arquimedes:~/pratica_linux$ df
+Filesystem      1K-blocks      Used Available Use% Mounted on
+none              4012644         0   4012644   0% /usr/lib/modules/6.6.87.2-microsoft-standard-WSL2
+none              4012644         4   4012640   1% /mnt/wsl
+drivers         493434876 405503488  87931388  83% /usr/lib/wsl/drivers
+/dev/sdd       1055762868   3935440 998123956   1% /
+none              4012644        76   4012568   1% /mnt/wslg
+none              4012644         0   4012644   0% /usr/lib/wsl/lib
+rootfs            4007604      2720   4004884   1% /init
+none              4012644       564   4012080   1% /run
+none              4012644         0   4012644   0% /run/lock
+none              4012644         0   4012644   0% /run/shm
+none              4012644        64   4012580   1% /mnt/wslg/versions.txt
+none              4012644        64   4012580   1% /mnt/wslg/doc
+C:\             493434876 405503488  87931388  83% /mnt/c
+none                 1024         0      1024   0% /run/credentials/systemd-journald.service
+tmpfs             4012648         0   4012648   0% /tmp
+none                 1024         0      1024   0% /run/credentials/systemd-resolved.service
+none                 1024         0      1024   0% /run/credentials/console-getty.service
+none                 1024         0      1024   0% /run/credentials/getty@tty1.service
+tmpfs              802528        12    802516   1% /run/user/1000
+arqui@Arquimedes:~/pratica_linux$ df .
+Filesystem      1K-blocks    Used Available Use% Mounted on
+/dev/sdd       1055762868 3935440 998123956   1% /
+arqui@Arquimedes:~/pratica_linux$ df -i .
+Filesystem       Inodes IUsed    IFree IUse% Mounted on
+/dev/sdd       67108864 84543 67024321    1% /
+arqui@Arquimedes:~/pratica_linux$ echo 'oi SO' > pequeno.txt
+arqui@Arquimedes:~/pratica_linux$ ls -l pequeno.txt; stat -c 'inode=%i blocos=%b tamanho=%s' pequeno.txt
+-rw-r--r-- 1 arqui arqui 6 Dec  2 10:41 pequeno.txt
+inode=10635 blocos=8 tamanho=6
+arqui@Arquimedes:~/pratica_linux$ df .; df -i .
+Filesystem      1K-blocks    Used Available Use% Mounted on
+/dev/sdd       1055762868 3935444 998123952   1% /
+Filesystem       Inodes IUsed    IFree IUse% Mounted on
+/dev/sdd       67108864 84544 67024320    1% /
+arqui@Arquimedes:~/pratica_linux$ python3 -c "print('A'*6000)" >> pequeno.txt
+arqui@Arquimedes:~/pratica_linux$ ls -l pequeno.txt; stat -c 'inode=%i blocos=%b tamanho=%s' pequeno.txt
+-rw-r--r-- 1 arqui arqui 6007 Dec  2 10:41 pequeno.txt
+inode=10635 blocos=16 tamanho=6007
+arqui@Arquimedes:~/pratica_linux$ df .; df -i .
+Filesystem      1K-blocks    Used Available Use% Mounted on
+/dev/sdd       1055762868 3935448 998123948   1% /
+Filesystem       Inodes IUsed    IFree IUse% Mounted on
+/dev/sdd       67108864 84544 67024320    1% /
+arqui@Arquimedes:~/pratica_linux$ sudo -n tune2fs -l $(df . | tail -1 | cut -d' ' -f1) 2>/dev/null | grep -i -E 'Reserved block count|Block count|Block size' || echo '(tune2fs precisa de root)'
+(tune2fs precisa de root)

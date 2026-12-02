@@ -1,0 +1,19 @@
+arqui@Arquimedes:~/pratica_linux$ ls -l /etc/passwd /etc/shadow
+-rw-r--r-- 1 root root   1378 Aug  9 19:48 /etc/passwd
+-rw-r----- 1 root shadow  777 Aug  9 19:48 /etc/shadow
+arqui@Arquimedes:~/pratica_linux$ cat /etc/shadow
+cat: /etc/shadow: Permission denied
+arqui@Arquimedes:~/pratica_linux$ ls -l /usr/bin/passwd
+-rwsr-xr-x 1 root root 93640 Feb  2  2026 /usr/bin/passwd
+arqui@Arquimedes:~/pratica_linux$ stat -c '%A %U %G %n' /usr/bin/passwd
+-rwsr-xr-x root root /usr/bin/passwd
+arqui@Arquimedes:~/pratica_linux$ find /usr/bin -perm -4000 -ls 2>/dev/null | head
+     1556     48 -rwsr-xr-x   1 root     root        48936 Feb  2  2026 /usr/bin/chsh
+     2009     92 -rwsr-xr-x   1 root     root        93640 Feb  2  2026 /usr/bin/passwd
+     2193     56 -rwsr-xr-x   1 root     root        55760 Mar 13  2026 /usr/bin/su
+     1814     76 -rwsr-xr-x   1 root     root        76328 Feb  2  2026 /usr/bin/gpasswd
+     1683     40 -rwsr-xr-x   1 root     root        39376 Mar 21  2026 /usr/bin/fusermount3
+     1977     52 -rwsr-xr-x   1 root     root        51664 Mar 13  2026 /usr/bin/mount
+     1548     72 -rwsr-xr-x   1 root     root        72840 Feb  2  2026 /usr/bin/chfn
+     2197    276 -rwsr-xr-x   1 root     root       282080 Mar 13  2026 /usr/bin/sudo.ws
+     2279     40 -rwsr-xr-x   1 root     root        39376 Mar 13  2026 /usr/bin/umount

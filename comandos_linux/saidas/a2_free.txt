@@ -1,0 +1,37 @@
+arqui@Arquimedes:~/pratica_linux$ free -o 2>&1 | head -3
+free: invalid option -- 'o'
+
+Usage:
+arqui@Arquimedes:~/pratica_linux$ cat free-amostras.txt
+### t=0s sistema parado
+               total        used        free      shared  buff/cache   available
+Mem:            7837         577        6839           3         572        7259
+Swap:           2048           0        2048
+### t=2s python alocando 400 MB
+               total        used        free      shared  buff/cache   available
+Mem:            7837         964        6452           3         572        6872
+Swap:           2048           0        2048
+### t=4s dois pythons (800 MB)
+               total        used        free      shared  buff/cache   available
+Mem:            7837        1366        6050           3         572        6470
+Swap:           2048           0        2048
+### t=6s depois de gravar arquivo de 600 MB (cache)
+               total        used        free      shared  buff/cache   available
+Mem:            7837        1380        5428           3        1188        6456
+Swap:           2048           0        2048
+### t=8s segundo python ainda rodando
+               total        used        free      shared  buff/cache   available
+Mem:            7837        1381        5427           3        1188        6455
+Swap:           2048           0        2048
+### t=10s pythons encerrados
+               total        used        free      shared  buff/cache   available
+Mem:            7837         579        6229           3        1188        7257
+Swap:           2048           0        2048
+### t=12s depois de ler o arquivo de 600 MB
+               total        used        free      shared  buff/cache   available
+Mem:            7837         578        6230           3        1188        7259
+Swap:           2048           0        2048
+### t=14s arquivo apagado
+               total        used        free      shared  buff/cache   available
+Mem:            7837         562        6854           3         572        7274
+Swap:           2048           0        2048

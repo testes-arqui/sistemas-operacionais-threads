@@ -1,0 +1,12 @@
+root@Arquimedes:/home/arqui/pratica_linux$ cp listaarq.txt /etc/listaarq.txt
+root@Arquimedes:/home/arqui/pratica_linux$ cp listaarq.txt /bin/listaarq2.txt
+root@Arquimedes:/home/arqui/pratica_linux$ ls -l /etc/listaarq.txt /bin/listaarq2.txt
+-rw-r--r-- 1 root root 1547 Dec  2 10:41 /bin/listaarq2.txt
+-rw-r--r-- 1 root root 1547 Dec  2 10:41 /etc/listaarq.txt
+root@Arquimedes:/home/arqui/pratica_linux$ cd /home
+root@Arquimedes:/home$ mk aula
+/mnt/c/Users/arqui/Downloads/pacote_SO_claude_code/trabalho_linux/comum.sh: line 4: mk: command not found
+root@Arquimedes:/home$ mkdir aula
+root@Arquimedes:/home$ chmod 777 aula
+root@Arquimedes:/home$ ls -ld /home/aula
+drwxrwxrwx 2 root root 4096 Dec  2 10:41 /home/aula

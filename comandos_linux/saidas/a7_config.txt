@@ -1,0 +1,134 @@
+arqui@Arquimedes:~/pratica_linux$ ipcs -l
+
+------ Messages Limits --------
+max queues system wide = 32000
+max size of message (bytes) = 8192
+default max size of queue (bytes) = 16384
+
+------ Shared Memory Limits --------
+max number of segments = 4096
+max seg size (kbytes) = 18014398509465599
+max total shared memory (kbytes) = 18446744073709551612
+min seg size (bytes) = 1
+
+------ Semaphore Limits --------
+max number of arrays = 32000
+max semaphores per array = 32000
+max semaphores system wide = 1024000000
+max ops per semop call = 500
+semaphore max value = 32767
+
+arqui@Arquimedes:~/pratica_linux$ cd /etc/sysconfig/networking/devices
+/mnt/c/Users/arqui/Downloads/pacote_SO_claude_code/trabalho_linux/comum.sh: line 4: cd: /etc/sysconfig/networking/devices: No such file or directory
+arqui@Arquimedes:~/pratica_linux$ ip -br addr; ls /etc/netplan 2>/dev/null; cat /etc/wsl.conf 2>/dev/null | head -5
+lo               UNKNOWN        127.0.0.1/8 10.255.255.254/32 ::1/128 
+eth0             UP             172.18.25.187/20 fe80::215:5dff:fe9f:8337/64 
+docker0          DOWN           172.17.0.1/16 
+[boot]
+systemd=true
+
+[user]
+default=arqui
+arqui@Arquimedes:~/pratica_linux$ netstat -r
+Kernel IP routing table
+Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
+default         Arquimedes.msho 0.0.0.0         UG        0 0          0 eth0
+172.17.0.0      0.0.0.0         255.255.0.0     U         0 0          0 docker0
+172.18.16.0     0.0.0.0         255.255.240.0   U         0 0          0 eth0
+arqui@Arquimedes:~/pratica_linux$ netstat -a | head -20
+Active Internet connections (servers and established)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State      
+tcp        0      0 127.0.0.54:domain       0.0.0.0:*               LISTEN     
+tcp        0      0 10.255.255.254:domain   0.0.0.0:*               LISTEN     
+tcp        0      0 127.0.0.53:domain       0.0.0.0:*               LISTEN     
+udp        0      0 127.0.0.54:domain       0.0.0.0:*                          
+udp        0      0 127.0.0.53:domain       0.0.0.0:*                          
+udp        0      0 10.255.255.254:domain   0.0.0.0:*                          
+udp        0      0 localhost:323           0.0.0.0:*                          
+udp        0      0 localhost:323           0.0.0.0:*                          
+udp6       0      0 ip6-localhost:323       [::]:*                             
+udp6       0      0 ip6-localhost:323       [::]:*                             
+Active UNIX domain sockets (servers and established)
+Proto RefCnt Flags       Type       State         I-Node   Path
+unix  3      [ ]         STREAM     CONNECTED     27335    
+unix  3      [ ]         STREAM     CONNECTED     24277    
+unix  2      [ ]         DGRAM      CONNECTED     24326    
+unix  2      [ ACC ]     STREAM     LISTENING     27140    /run/WSL/2_interop
+unix  2      [ ACC ]     STREAM     LISTENING     22337    /run/WSL/1_interop
+unix  2      [ ACC ]     SEQPACKET  LISTENING     28289    /mnt/wslg/weston-notify.sock
+arqui@Arquimedes:~/pratica_linux$ cat /etc/fstab
+# UNCONFIGURED FSTAB FOR BASE SYSTEM
+arqui@Arquimedes:~/pratica_linux$ lid root
+/mnt/c/Users/arqui/Downloads/pacote_SO_claude_code/trabalho_linux/comum.sh: line 4: lid: command not found
+arqui@Arquimedes:~/pratica_linux$ id root; groups root
+uid=0(root) gid=0(root) groups=0(root)
+root : root
+arqui@Arquimedes:~/pratica_linux$ logname
+logname: no login name
+arqui@Arquimedes:~/pratica_linux$ whoami
+arqui
+arqui@Arquimedes:~/pratica_linux$ du -sh ~ ; du -h ~/pratica_linux
+368K	/home/arqui
+4.0K	/home/arqui/pratica_linux/dir_depois
+4.0K	/home/arqui/pratica_linux/dir_antes
+52K	/home/arqui/pratica_linux
+arqui@Arquimedes:~/pratica_linux$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+none            3.9G     0  3.9G   0% /usr/lib/modules/6.6.87.2-microsoft-standard-WSL2
+none            3.9G  4.0K  3.9G   1% /mnt/wsl
+drivers         471G  387G   84G  83% /usr/lib/wsl/drivers
+/dev/sdd       1007G  3.8G  952G   1% /
+none            3.9G   76K  3.9G   1% /mnt/wslg
+none            3.9G     0  3.9G   0% /usr/lib/wsl/lib
+rootfs          3.9G  2.7M  3.9G   1% /init
+none            3.9G  584K  3.9G   1% /run
+none            3.9G     0  3.9G   0% /run/lock
+none            3.9G     0  3.9G   0% /run/shm
+none            3.9G   76K  3.9G   1% /mnt/wslg/versions.txt
+none            3.9G   76K  3.9G   1% /mnt/wslg/doc
+C:\             471G  387G   84G  83% /mnt/c
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs           3.9G     0  3.9G   0% /tmp
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+none            1.0M     0  1.0M   0% /run/credentials/console-getty.service
+none            1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs           784M   12K  784M   1% /run/user/1000
+tmpfs           784M   12K  784M   1% /run/user/0
+arqui@Arquimedes:~/pratica_linux$ vmstat
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 0  0      0 6984984  51340 551128    0    0  7097  4284 1900    1  1  2 97  0  0  0
+arqui@Arquimedes:~/pratica_linux$ top -b -n 1 | head -20
+top - 10:41:29 up 2 min,  2 users,  load average: 0.35, 0.19, 0.08
+Tasks:  40 total,   1 running,  39 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.8 us,  0.0 sy,  0.0 ni, 99.2 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   7837.2 total,   6821.9 free,    579.7 used,    588.7 buff/cache     
+MiB Swap:   2048.0 total,   2048.0 free,      0.0 used.   7257.5 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+    197 syslog    20   0  220532   4992   4480 S  10.0   0.1   0:00.06 rsyslogd
+    264 root      20   0 2120020  48768  31232 S  10.0   0.6   0:00.21 contain+
+      1 root      20   0   24188  14816  11360 S   0.0   0.2   0:00.62 systemd
+      2 root      20   0    3120   1920   1920 S   0.0   0.0   0:00.01 init-sy+
+      6 root      20   0    3120   1792   1792 S   0.0   0.0   0:00.00 init
+     43 root      19  -1   42188  16000  14976 S   0.0   0.2   0:00.16 systemd+
+     60 systemd+  20   0   22400  14336  11904 S   0.0   0.2   0:00.05 systemd+
+     86 root      20   0   35272  12032   9088 S   0.0   0.1   0:00.28 systemd+
+    149 root      20   0    2880   1792   1792 S   0.0   0.0   0:00.03 chronyd+
+    151 message+  20   0    8784   5120   4608 S   0.0   0.1   0:00.06 dbus-da+
+    158 root      20   0   44080  29420  14336 S   0.0   0.4   0:00.16 network+
+    169 root      20   0   18436   9088   8064 S   0.0   0.1   0:00.08 systemd+
+    186 root      20   0 1866024  14080  11776 S   0.0   0.2   0:00.06 wsl-pro+
+arqui@Arquimedes:~/pratica_linux$ lsmod | head
+Module                  Size  Used by
+xt_conntrack           12288  1
+xt_MASQUERADE          16384  1
+xfrm_user              49152  1
+xfrm_algo              16384  1 xfrm_user
+xt_set                 20480  0
+ip_set                 49152  1 xt_set
+xt_addrtype            12288  4
+nft_compat             16384  6
+intel_rapl_msr         16384  0
+arqui@Arquimedes:~/pratica_linux$ groups
+arqui adm cdrom sudo dip plugdev users docker

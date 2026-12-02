@@ -1,0 +1,30 @@
+arqui@Arquimedes:~/pratica_linux$ ls -l
+total 44
+-rw-r--r-- 1 arqui arqui    0 Dec  2 10:41 antes.txt
+-rw------- 1 arqui arqui    0 Dec  2 10:41 depois.txt
+drwxr-xr-x 2 arqui arqui 4096 Dec  2 10:41 dir_antes
+drwx------ 2 arqui arqui 4096 Dec  2 10:41 dir_depois
+-rw-r--r-- 1 arqui arqui 1932 Dec  2 10:40 free-amostras.txt
+-rw-r--r-- 1 arqui arqui  856 Dec  2 10:40 meus-processos-1
+-rw-r--r-- 1 arqui arqui  856 Dec  2 10:40 meus-processos-2
+-rw-r--r-- 1 arqui arqui 6007 Dec  2 10:41 pequeno.txt
+-rw-r--r-- 1 arqui arqui 4509 Dec  2 10:40 root-processos-1
+-rw-r--r-- 1 arqui arqui 4509 Dec  2 10:40 root-processos-2
+arqui@Arquimedes:~/pratica_linux$ pwd
+/home/arqui/pratica_linux
+arqui@Arquimedes:~/pratica_linux$ ls -l /bin | head -15
+lrwxrwxrwx 1 root root 7 Apr 20  2026 /bin -> usr/bin
+arqui@Arquimedes:~/pratica_linux$ ls -l /bin/*.* > listaarq.txt
+arqui@Arquimedes:~/pratica_linux$ wc -l listaarq.txt; head -5 listaarq.txt
+23 listaarq.txt
+-rwxr-xr-x 1 root root    8381 Jun 12 10:42 /bin/cpan5.40-x86_64-linux-gnu
+-rwxr-xr-x 1 root root  341328 Mar 13  2026 /bin/cvtsudoers.ws
+-rwxr-xr-x 1 root root   16631 Aug  5 15:27 /bin/dockerd-rootless-setuptool.sh
+-rwxr-xr-x 1 root root   10532 Aug  5 15:27 /bin/dockerd-rootless.sh
+-rwxr-xr-x 1 root root    5167 Nov 13  2025 /bin/gettext.sh
+arqui@Arquimedes:~/pratica_linux$ cp listaarq.txt /etc/listaarq.txt
+cp: cannot create regular file '/etc/listaarq.txt': Permission denied
+arqui@Arquimedes:~/pratica_linux$ cp listaarq.txt /bin/listaarq2.txt
+cp: cannot create regular file '/bin/listaarq2.txt': Permission denied
+arqui@Arquimedes:~/pratica_linux$ sudo -n true 2>/dev/null || echo '(sem sudo sem senha: os passos de /etc, /bin e /home foram repetidos como root no script seguinte)'
+(sem sudo sem senha: os passos de /etc, /bin e /home foram repetidos como root no script seguinte)

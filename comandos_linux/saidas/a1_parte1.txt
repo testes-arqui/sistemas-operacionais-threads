@@ -1,0 +1,77 @@
+arqui@Arquimedes:~/pratica_linux$ uptime
+ 10:40:03 up 1 min,  1 user,  load average: 0.43, 0.16, 0.06
+arqui@Arquimedes:~/pratica_linux$ ps -ef | head -25
+UID          PID    PPID  C STIME TTY          TIME CMD
+root           1       0 15 10:39 ?        00:00:00 /sbin/init
+root           2       1  0 10:39 ?        00:00:00 /init
+root           6       2  0 10:39 ?        00:00:00 plan9 --control-socket 7 --log-level 4 --server-fd 8 --pipe-fd 10 --log-truncate
+root          46       1  5 10:39 ?        00:00:00 /usr/lib/systemd/systemd-journald
+systemd+      81       1  2 10:39 ?        00:00:00 /usr/lib/systemd/systemd-resolved
+root          88       1  5 10:39 ?        00:00:00 /usr/lib/systemd/systemd-udevd
+root         105      88  0 10:39 ?        00:00:00 (udev-worker)
+root         106      88  0 10:39 ?        00:00:00 (udev-worker)
+root         107      88  0 10:39 ?        00:00:00 (udev-worker)
+root         108      88  0 10:39 ?        00:00:00 (udev-worker)
+root         109      88  0 10:39 ?        00:00:00 (udev-worker)
+root         110      88  0 10:39 ?        00:00:00 (udev-worker)
+root         111      88  0 10:39 ?        00:00:00 (udev-worker)
+root         112      88  0 10:39 ?        00:00:00 (udev-worker)
+root         113      88  0 10:39 ?        00:00:00 (udev-worker)
+root         114      88  0 10:39 ?        00:00:00 (udev-worker)
+root         115      88  0 10:39 ?        00:00:00 (udev-worker)
+root         116      88  0 10:39 ?        00:00:00 (udev-worker)
+root         117      88  0 10:39 ?        00:00:00 (udev-worker)
+root         118      88  0 10:39 ?        00:00:00 (udev-worker)
+root         119      88  0 10:39 ?        00:00:00 (udev-worker)
+root         120      88  0 10:39 ?        00:00:00 (udev-worker)
+root         121      88  0 10:39 ?        00:00:00 (udev-worker)
+root         122      88  0 10:39 ?        00:00:00 (udev-worker)
+arqui@Arquimedes:~/pratica_linux$ ps aux --sort=-%cpu | head -12
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+arqui        598 32.5  0.1  22748 13056 ?        Ss   10:40   0:00 /usr/lib/systemd/systemd --user
+root         304 22.5  1.1 2321676 89856 ?       Ssl  10:40   0:00 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+arqui        628 21.0  0.0   6128  5120 pts/1    Ss+  10:40   0:00 -bash
+root           1 15.7  0.1  24232 14404 ?        Ss   10:39   0:00 /sbin/init
+root         238  8.5  0.5 2267508 47616 ?       Ssl  10:39   0:00 /usr/bin/containerd
+root         159  6.1  0.3  44080 28416 ?        Ss   10:39   0:00 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers
+root         163  6.0  0.4 2034232 39424 ?       Ssl  10:39   0:00 /usr/lib/snapd/snapd
+root          88  5.5  0.1  35268 11776 ?        Ss   10:39   0:00 /usr/lib/systemd/systemd-udevd
+root          46  5.2  0.1  42056 15360 ?        S<s  10:39   0:00 /usr/lib/systemd/systemd-journald
+root         226  4.4  0.3 123444 31848 ?        Ssl  10:39   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+root         178  2.4  0.1 1866024 13696 ?       Ssl  10:39   0:00 /usr/libexec/wsl-pro-service
+arqui@Arquimedes:~/pratica_linux$ ps -eo pid,user,lstart,%cpu,%mem,comm --sort=start_time | head -20
+    PID USER                      STARTED %CPU %MEM COMMAND
+      1 root     Wed Dec  2 10:39:58 2026 15.7  0.1 systemd
+      2 root     Wed Dec  2 10:39:58 2026  0.0  0.0 init-systemd(Ub
+      6 root     Wed Dec  2 10:39:58 2026  0.0  0.0 init
+     46 root     Wed Dec  2 10:39:59 2026  5.2  0.1 systemd-journal
+     81 systemd+ Wed Dec  2 10:39:59 2026  2.1  0.1 systemd-resolve
+     88 root     Wed Dec  2 10:39:59 2026  5.5  0.1 systemd-udevd
+    105 root     Wed Dec  2 10:39:59 2026  0.2  0.0 (udev-worker)
+    106 root     Wed Dec  2 10:39:59 2026  0.0  0.0 (udev-worker)
+    107 root     Wed Dec  2 10:39:59 2026  0.2  0.0 (udev-worker)
+    108 root     Wed Dec  2 10:39:59 2026  0.5  0.0 (udev-worker)
+    109 root     Wed Dec  2 10:39:59 2026  0.2  0.0 (udev-worker)
+    110 root     Wed Dec  2 10:39:59 2026  0.2  0.0 (udev-worker)
+    111 root     Wed Dec  2 10:39:59 2026  0.2  0.0 (udev-worker)
+    112 root     Wed Dec  2 10:39:59 2026  0.2  0.0 (udev-worker)
+    113 root     Wed Dec  2 10:39:59 2026  0.2  0.0 (udev-worker)
+    114 root     Wed Dec  2 10:39:59 2026  0.2  0.0 (udev-worker)
+    115 root     Wed Dec  2 10:39:59 2026  0.0  0.0 (udev-worker)
+    116 root     Wed Dec  2 10:39:59 2026  0.0  0.0 (udev-worker)
+    117 root     Wed Dec  2 10:39:59 2026  0.5  0.0 (udev-worker)
+arqui@Arquimedes:~/pratica_linux$ ps -ef | awk '$1=="root"' > root-processos-1
+arqui@Arquimedes:~/pratica_linux$ ps -ef | awk -v u=$(id -un) '$1==u' > meus-processos-1
+arqui@Arquimedes:~/pratica_linux$ wc -l root-processos-1 meus-processos-1
+  59 root-processos-1
+   8 meus-processos-1
+  67 total
+arqui@Arquimedes:~/pratica_linux$ cat meus-processos-1
+arqui        548     543  1 10:40 pts/0    00:00:00 bash -c bash /mnt/c/Users/arqui/Downloads/pacote_SO_claude_code/trabalho_linux/a1_parte1.sh 2>&1 | tee /mnt/c/Users/arqui/Downloads/pacote_SO_claude_code/trabalho_linux/saidas/a1_parte1.txt
+arqui        598       1 29 10:40 ?        00:00:00 /usr/lib/systemd/systemd --user
+arqui        600     598  0 10:40 ?        00:00:00 (sd-pam)
+arqui        628     550 17 10:40 pts/1    00:00:00 -bash
+arqui        654     548  0 10:40 pts/0    00:00:00 bash /mnt/c/Users/arqui/Downloads/pacote_SO_claude_code/trabalho_linux/a1_parte1.sh
+arqui        655     548  0 10:40 pts/0    00:00:00 tee /mnt/c/Users/arqui/Downloads/pacote_SO_claude_code/trabalho_linux/saidas/a1_parte1.txt
+arqui        697     654  0 10:40 pts/0    00:00:00 ps -ef
+arqui        698     654  0 10:40 pts/0    00:00:00 awk -v u=arqui $1==u
