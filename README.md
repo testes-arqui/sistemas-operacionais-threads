@@ -23,6 +23,7 @@ ead4/                  EaD4 - SOsim, gerência de memória virtual (PDF + prints
 jvos/                  Trabalho prático - estudo de caso JvOS (src, saidas, prints, relatório)
 dispositivos_sockets/  Atividade - Dispositivos de Rede, Sockets e eBPF (src, prints, relatório)
 comandos_linux/        Atividade prática 5 - Comandos Linux (scripts, saidas, prints, relatório)
+atividades_estudo/     Atividades de estudo: Conceitos de SO (Aulas 1 e 2) e Elementos HW/SW (Aulas 3 e 4)
 prints/                prints das execuções
 ```
 
