@@ -19,6 +19,7 @@ trabalho_messenger/    Trabalho prático - estudo de caso 2 e buffer seguro
   saidas/              20 execuções do SharedBufferTest e 20 do TesteBufferSeguro
   DeitelMessenger/     projeto do Deitel Messenger (src e bin)
 relatorios/            relatórios .docx da EaD3 e do trabalho do Messenger
+ead2/                  EaD2 - SOsim, escalonamento e gerência do processador (PDF + prints)
 ead4/                  EaD4 - SOsim, gerência de memória virtual (PDF + prints)
 jvos/                  Trabalho prático - estudo de caso JvOS (src, saidas, prints, relatório)
 dispositivos_sockets/  Atividade - Dispositivos de Rede, Sockets e eBPF (src, prints, relatório)
